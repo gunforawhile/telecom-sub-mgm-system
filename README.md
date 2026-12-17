@@ -2,6 +2,7 @@
 ## Subscriber Management System
 
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/gunforawhile/telecom-sub-mgm-system?utm_source=readme&utm_medium=badge)
+
 A Java-based **telecommunications subscriber management platform** built to simulate an enterprise telecom service environment.
 
 This project demonstrates the complete lifecycle of a web application — from receiving HTTPS requests through a reverse proxy, processing business logic in a layered Java architecture, managing database transactions, and deploying the application on a Linux server.
