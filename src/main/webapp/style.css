@@ -1,0 +1,116 @@
+:root {
+  --navy: #0f1b2d;
+  --blue: #1f6feb;
+  --blue-dark: #1757bd;
+  --bg: #f3f5f9;
+  --card: #ffffff;
+  --line: #e3e8ef;
+  --text: #1c2536;
+  --muted: #667085;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+}
+
+a { color: var(--blue); text-decoration: none; }
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--navy);
+  color: #c5cfdd;
+  padding: 22px 14px;
+}
+.brand { color: #fff; font-size: 17px; font-weight: 600; padding: 0 10px 22px; line-height: 1.35; }
+.brand small { display: block; font-size: 12px; font-weight: 400; color: #8696ad; }
+.sidebar nav a { display: block; color: #c5cfdd; padding: 10px 12px; border-radius: 6px; margin-bottom: 4px; font-size: 14px; }
+.sidebar nav a:hover { background: #1b2a42; color: #fff; }
+.sidebar nav a.active { background: var(--blue); color: #fff; }
+
+/* Main area */
+.main { flex: 1; min-width: 0; }
+.topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.topbar h1 { font-size: 20px; }
+.topbar p { color: var(--muted); font-size: 13px; }
+.content { padding: 24px 28px; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.card, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.card { padding: 18px; }
+.card span { color: var(--muted); font-size: 13px; }
+.card strong { display: block; font-size: 30px; margin-top: 6px; }
+.card h3 { font-size: 15px; margin-bottom: 6px; }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font: 600 14px "Segoe UI", system-ui, Arial, sans-serif;
+  cursor: pointer;
+}
+.btn:hover { background: var(--blue-dark); }
+.btn-light { background: #fff; color: var(--text); border-color: var(--line); }
+.btn-light:hover { background: var(--bg); }
+.btn-danger { background: #fff; color: #b42318; border-color: #f4c7c3; }
+.btn-danger:hover { background: #fef3f2; }
+.btn-sm { padding: 5px 11px; font-size: 13px; }
+
+/* Table */
+.panel { overflow-x: auto; }
+.toolbar { display: flex; gap: 10px; padding: 14px 16px; flex-wrap: wrap; }
+input, select {
+  padding: 9px 12px;
+  border: 1px solid #cfd6e0;
+  border-radius: 6px;
+  font: 14px "Segoe UI", system-ui, Arial, sans-serif;
+  background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--blue); border-color: transparent; }
+.toolbar input { flex: 1; min-width: 200px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #f8f9fc; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; text-align: left; }
+th, td { padding: 12px 16px; border-top: 1px solid var(--line); }
+tbody tr:hover { background: #f7faff; }
+.actions { white-space: nowrap; }
+.empty { text-align: center; color: var(--muted); padding: 30px; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #eef0f4; color: #475467; }
+.badge-active { background: #e7f6ec; color: #067647; }
+.badge-suspended { background: #fff4e5; color: #b54708; }
+
+/* Forms (for the add and edit pages) */
+.form-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; max-width: 480px; }
+.form-card label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.form-card input, .form-card select { width: 100%; margin-bottom: 16px; }
+.form-card input[type=submit] { width: auto; margin: 0; background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; cursor: pointer; }
+
+/* Small screens */
+@media (max-width: 720px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; }
+  .content, .topbar { padding: 16px; }
+}
