@@ -1,0 +1,55 @@
+services:
+
+  mariadb:
+
+    image: mariadb:10.11
+
+    container_name: telecom-db
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    expose:
+      - "3306"
+
+
+  tomcat:
+
+    image: telecom-app:latest
+
+    container_name: telecom-tomcat
+
+    depends_on:
+      - mariadb
+    environment:
+      DB_HOST: mariadb
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+    expose:
+      - "8080"
+
+  nginx:
+
+    image: nginx:latest
+
+    container_name: telecom-nginx
+
+    depends_on:
+      - tomcat
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+volumes:
+
+  db_data:
