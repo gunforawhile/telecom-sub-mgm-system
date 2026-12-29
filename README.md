@@ -31,6 +31,8 @@ The **World Comms Portal** provides an internal management platform where authen
 The system supports:
 
 ✅ User authentication  
+✅ Role-Based Access Control (RBAC)  
+✅ Multi-user authorization system  
 ✅ Subscriber CRUD operations  
 ✅ REST API endpoints  
 ✅ Layered backend architecture  
@@ -147,38 +149,137 @@ This separation improves maintainability by keeping presentation, business logic
 # ✨ Features
 
 
-## 🔐 Authentication System
+## 🔐 Authentication & Authorization System
 
-The system includes session-based authentication to protect subscriber management functions.
+The system implements a security layer combining:
 
+```
+Authentication + Authorization + Role-Based Access Control (RBAC)
+```
 
-Features:
+Authentication answers:
+> "Who are you?"
 
+Authorization answers:
+> "What are you allowed to do?"
+
+The authentication system provides:
 - User login validation
 - Database-based credential verification
 - Session management
 - Protected pages using Servlet Filter
-- Automatic redirection for unauthenticated users
-
+- User identity tracking
+- Role information storage
 
 Authentication flow:
 
 ```
 Login Page
-     |
-     ▼
+    |
+    ▼
 LoginServlet
-     |
-     ▼
+    |
+    ▼
 Validate User Database
-     |
-     ▼
-Create Session
-     |
-     ▼
-Access Subscriber Portal
+    |
+    ▼
+Create User Session
+    |
+    ▼  
+Store User Identity
+    |
+    ▼
+Access Portal
 ```
 
+The user session stores:
+```
+userId
+username
+fullName
+role
+```
+
+Example:
+```
+User ID:
+1
+
+Username:
+admin
+
+Full Name:
+System Administrator
+
+Role:
+ADMIN
+```
+
+---
+
+# 👥 Role-Based Access Control (RBAC)
+
+
+The system implements role-based authorization to control user permissions.
+
+User roles:
+
+| Role | Access Level |
+|------|--------------|
+| ADMIN | Full system access |
+| STAFF | Operational management access |
+| VIEWER | Read-only access |
+
+Example:
+
+```
+ADMIN
+|
++-- Manage users
++-- Manage subscribers
++-- Access all features
+
+STAFF
+|
++-- Manage subscriber operations
+
+VIEWER
+|
++-- View subscriber information only
+```
+
+Authorization flow:
+```
+Request
+   |
+AuthFilter
+(Is user logged in?)
+   |
+AuthorizationFilter
+(Is role allowed?)
+   |
+Servlet
+   |
+Service Layer
+   |
+DAO Layer
+   |
+Database
+```
+
+Role definitions are centralized using:
+```
+security/Role.java
+```
+
+Example:
+```java
+Role.ADMIN
+Role.STAFF
+Role.VIEWER
+```
+
+This prevents duplicated role strings and improves maintainability.
 
 ---
 
@@ -373,15 +474,43 @@ status
 
 ## users
 
-Stores authentication information.
+Stores user authentication and authorization information.
 
 ```
 id
 username
 password
+full_name
 role
 ```
 
+Example users:
+
+| Username | Role |
+|------|--------------|
+| admin | ADMIN |
+| staff | STAFF |
+| viewer | VIEWER |
+
+The role column determines the permissions available to each user.
+
+---
+
+# 📝 Audit Logging Foundation
+
+The project introduces an audit logging foundation for tracking system activities.
+
+Components:
+```
+audit/
+├── AuditDAO.java
+└── AuditService.java
+```
+
+Purpose:
+- Record important system activities
+- Improve traceability
+- Support future security monitoring features
 
 ---
 
@@ -588,6 +717,10 @@ telecom-project/
 │   │   ├── Model
 │   │   │
 │   │   └── API
+|   |   |
+│   │   └── Security
+|   |   |
+│   │   └── Audit
 │   │
 │   ├── src/main/webapp/
 │   │
@@ -697,8 +830,10 @@ This project provided practical experience with:
 ### Security
 
 - Session authentication
-- Environment variable configuration
 - Secure credential management
+- Role-Based Access Control (RBAC)
+- User role management
+- Authorization middleware design
 
 
 ---
