@@ -1,3 +1,4 @@
+<% String role = (String) session.getAttribute("role"); %>
 <%@ page import="jakarta.servlet.http.HttpSession" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <!DOCTYPE html>
@@ -15,7 +16,21 @@
   <nav>
     <a class="active" href="index.jsp">Dashboard</a>
     <a href="subscribers">Subscribers</a>
-    <a href="addSubscriber.jsp">Add Subscriber</a>
+
+	<%
+if("ADMIN".equals(role)
+ || 
+   "STAFF".equals(role)){
+%>
+
+<a href="addSubscriber.jsp">
+Add Subscriber
+</a>
+
+<%
+}
+%>
+
   </nav>
 </aside>
 

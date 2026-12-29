@@ -21,58 +21,108 @@
 --
 
 DROP TABLE IF EXISTS `subscriber`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+
 CREATE TABLE `subscriber` (
+
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(100) DEFAULT NULL,
-  `service` varchar(100) DEFAULT NULL,
-  `status` varchar(50) DEFAULT NULL,
+
+  `name` varchar(100),
+
+  `service` varchar(100),
+
+  `status` varchar(50),
+
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
 --
 -- Dumping data for table `subscriber`
 --
 
-LOCK TABLES `subscriber` WRITE;
-/*!40000 ALTER TABLE `subscriber` DISABLE KEYS */;
-INSERT INTO `subscriber` VALUES
-(2,'Ainaa Arissa','Voicemail','Suspended'),
-(3,'Shavonne','Voicemail','Active'),
-(5,'Lam','Voicemail','Inactive'),
-(9,'Sofia','Roaming','Active'),
-(11,'Docker Test','Voicemail','Active');
-/*!40000 ALTER TABLE `subscriber` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `subscriber`
+(`name`,`service`,`status`)
+VALUES
+
+('Ainaa Arissa','Voicemail','Active'),
+
+('Shavonne','Voicemail','Active'),
+
+('Sofia','Roaming','Suspended');
 
 --
 -- Table structure for table `users`
 --
 
 DROP TABLE IF EXISTS `users`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+
 CREATE TABLE `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
   `password` varchar(100) NOT NULL,
-  `role` varchar(50) DEFAULT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `role` varchar(50) NOT NULL,
+  `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+  `last_login` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Table structure for table `audit_logs`
+--
+
+DROP TABLE IF EXISTS `audit_logs`;
+
+CREATE TABLE `audit_logs` (
+
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+
+  `user_id` int(11) NOT NULL,
+
+  `username` varchar(50) NOT NULL,
+
+  `action` varchar(50) NOT NULL,
+
+  `target` varchar(100) NOT NULL,
+
+  `description` varchar(255),
+
+  `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+
+  PRIMARY KEY (`id`)
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `users`
 --
 
 LOCK TABLES `users` WRITE;
-/*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES
-(1,'admin','change_me','Administrator');
-/*!40000 ALTER TABLE `users` ENABLE KEYS */;
+
+INSERT INTO `users`
+(`id`, `username`, `password`, `full_name`, `role`)
+VALUES
+
+(1,
+ 'admin',
+ '$2a$12$AnOAlhfcKEx.W8pYDB7vLuM8D6KeUw/56G6j.QRyvih6dbyAWAz5.',
+ 'System Administrator',
+ 'ADMIN'),
+
+(2,
+ 'staff',
+ '$2a$12$ycdnS.eqVpmp49deH5gajez/sZh0dp92zjP4d.oOgb3uMuSJ86oVi',
+ 'Telecom Staff',
+ 'STAFF'),
+
+(3,
+ 'viewer',
+ '$2a$12$xNcJopeFUwaqZjge1jY4desveDxfSXHjYAX6iXOFGjIa.uWgZRqbK',
+ 'Read Only User',
+ 'VIEWER');
+
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 

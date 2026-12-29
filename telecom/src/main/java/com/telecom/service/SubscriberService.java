@@ -2,9 +2,9 @@ package com.telecom.service;
 
 import com.telecom.dao.SubscriberDAO;
 import com.telecom.model.Subscriber;
+import com.telecom.audit.AuditService;
 
 import java.util.List;
-
 
 public class SubscriberService {
 
@@ -43,7 +43,9 @@ public class SubscriberService {
     public void addSubscriber(
             String name,
             String service,
-            String status)
+            String status,
+	    int userId,
+ 	    String username)
             throws Exception {
 
 
@@ -81,6 +83,23 @@ public class SubscriberService {
             service,
             status
         );
+
+System.out.println(
+    "SUBSCRIBER CREATE AUDIT START: "
+    + username
+);
+
+	AuditService audit =
+	        new AuditService();
+
+
+	audit.log(
+        	userId,
+        	username,
+        	"CREATE",
+        	"subscriber",
+        	"Created subscriber: " + name
+	);
 
     }
 

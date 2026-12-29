@@ -1,97 +1,172 @@
 package com.telecom;
 
+import com.telecom.security.PasswordUtil;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import java.io.*;
 import java.sql.*;
 
-
 public class LoginServlet extends HttpServlet {
 
 
-protected void doPost(
-HttpServletRequest request,
-HttpServletResponse response)
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response)
 
-throws ServletException, IOException {
-
-
-String username =
-request.getParameter("username");
+            throws ServletException, IOException {
 
 
-String password =
-request.getParameter("password");
+        String username =
+                request.getParameter("username");
 
 
-try {
-
-
-Class.forName(
-"org.mariadb.jdbc.Driver"
-);
-
-
-Connection con =
-DBConnection.getConnection();
-
-
-PreparedStatement ps =
-con.prepareStatement(
-"SELECT * FROM users WHERE username=? AND password=?"
-);
-
-
-ps.setString(1, username);
-ps.setString(2, password);
-
-
-ResultSet rs =
-ps.executeQuery();
+        String password =
+                request.getParameter("password");
 
 
 
-if(rs.next()){
-
-System.out.println("Login success.");
-
-HttpSession session =
-request.getSession();
+        try {
 
 
-session.setAttribute(
-"username",
-username
-);
+            Class.forName(
+                    "org.mariadb.jdbc.Driver"
+            );
 
 
-response.sendRedirect(
-"index.jsp"
-);
+            Connection con =
+                    DBConnection.getConnection();
 
 
 
-}else{
-
-System.out.println("Login failed.");
-
-response.sendRedirect(
-"login.jsp"
-);
-
-
-}
+            PreparedStatement ps =
+                    con.prepareStatement(
+                    "SELECT id, username, password, full_name, role "
+                    + "FROM users "
+                    + "WHERE username=?"
+                    );
 
 
-
-}
-catch(Exception e){
-
-e.printStackTrace();
-
-}
+            ps.setString(1, username);
 
 
-}
+
+            ResultSet rs =
+                    ps.executeQuery();
+
+
+
+            if(rs.next()){
+
+
+                String storedHash =
+                        rs.getString("password");
+
+
+
+                boolean validPassword =
+                        PasswordUtil.verifyPassword(
+                                password,
+                                storedHash
+                        );
+
+
+
+                if(validPassword){
+
+
+                    HttpSession session =
+                            request.getSession();
+
+
+
+                    session.setAttribute(
+                            "userId",
+                            rs.getInt("id")
+                    );
+
+
+                    session.setAttribute(
+                            "username",
+                            rs.getString("username")
+                    );
+
+
+                    session.setAttribute(
+                            "fullName",
+                            rs.getString("full_name")
+                    );
+
+
+                    session.setAttribute(
+                            "role",
+                            rs.getString("role")
+                    );
+
+
+
+                    System.out.println(
+                            "Login success: "
+                            + username
+                            + " ROLE="
+                            + rs.getString("role")
+                    );
+
+
+
+                    response.sendRedirect(
+                            "index.jsp"
+                    );
+
+
+
+                } else {
+
+
+                    System.out.println(
+                            "Invalid password"
+                    );
+
+
+                    response.sendRedirect(
+                            "login.jsp"
+                    );
+
+
+                }
+
+
+
+            } else {
+
+
+                System.out.println(
+                        "User not found"
+                );
+
+
+                response.sendRedirect(
+                        "login.jsp"
+                );
+
+            }
+
+
+
+        }
+        catch(Exception e){
+
+
+            e.printStackTrace();
+
+
+            response.sendRedirect(
+                    "login.jsp"
+            );
+
+
+        }
+
+
+    }
 
 }

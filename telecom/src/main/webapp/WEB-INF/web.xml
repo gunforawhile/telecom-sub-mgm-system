@@ -174,6 +174,20 @@ com.telecom.AuthFilter
 
 </filter-mapping>
 
+<filter>
+    <filter-name>AuthorizationFilter</filter-name>
+    <filter-class>
+        com.telecom.security.AuthorizationFilter
+    </filter-class>
+</filter>
+
+
+<filter-mapping>
+    <filter-name>AuthorizationFilter</filter-name>
+
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+
 <servlet>
     <servlet-name>LogoutServlet</servlet-name>
     <servlet-class>

@@ -7,6 +7,7 @@ import com.telecom.service.SubscriberService;
 
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.List;
@@ -170,12 +171,25 @@ System.out.println(
 
 
 
-            subscriberService.addSubscriber(
-                    subscriber.getName(),
-                    subscriber.getService(),
-                    subscriber.getStatus()
-            );
+HttpSession session =
+        request.getSession();
 
+
+int userId =
+        (int) session.getAttribute("userId");
+
+
+String username =
+        (String) session.getAttribute("username");
+
+
+subscriberService.addSubscriber(
+        subscriber.getName(),
+        subscriber.getService(),
+        subscriber.getStatus(),
+        userId,
+        username
+);
 
 
             ApiResponse<String> apiResponse =
